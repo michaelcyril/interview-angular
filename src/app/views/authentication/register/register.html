@@ -1,0 +1,25 @@
+<div>
+    <p>Register Page</p>
+    <hr>
+    <p>Enter Email</p>
+    <input type="text" [(ngModel)]="email">
+    <p>Enter First Name</p>
+    <input type="text" [(ngModel)]="first_name">
+    <p>Enter Last Name</p>
+    <input type="text" [(ngModel)]="last_name">
+    <p>Enter Phone</p>
+    <input type="text" [(ngModel)]="phone">
+    <p>Enter Profile Type</p>
+    <select [(ngModel)]="profile_type">
+        <option disabled>---Select Profile Type ---</option>
+        <option value="Admin">Admin</option>
+        <option value="Editor">Editor</option>
+        <option value="Viewer">Viewer</option>
+    </select>
+    <p>Enter Password</p>
+    <input type="text" [(ngModel)]="password">
+    <p>{{response}}</p>
+    <br>
+    <button (click)="action()">Register</button>
+    <p class="text-btn" (click)="service.goBack()">Login Here</p>
+</div>

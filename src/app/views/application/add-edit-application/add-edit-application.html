@@ -1,0 +1,13 @@
+<div style="width: 100%;">
+    <div class="flex-btn">
+        <div class="flex-gap">
+            <p class="text-btn" (click)="service.goBack()">Go Back</p>
+            <p>{{ service.getPatchedData() !== null ? 'Update Application' : 'Create Application' }}</p>
+        </div>
+    </div>
+    <hr>
+    <p>Enter Resume</p>
+    <input type="text" [(ngModel)]="resume">
+    <br>
+    <button (click)="action()">Submit</button>
+</div>

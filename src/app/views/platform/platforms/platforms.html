@@ -1,0 +1,25 @@
+<div style="width: 100%;">
+    <div class="flex-btn">
+        <div class="flex-gap">
+            <p>Platforms</p>
+        </div>
+        <button (click)="service.goTo('/addEditApplication')">Add Application</button>
+    </div>
+    <hr>
+    @if (dataList && dataList.length > 0) {
+        @for (value of dataList; track value) {
+            <div class="item">
+                <p>{{value | json}}</p>
+                <div class="flex-btn">
+                    <div></div>
+                    <div class="flex-gap">
+                        <button (click)="updateData(value)">Update</button>
+                        <button (click)="deleteData(value?.id)">Delete</button>
+                    </div>
+                </div>
+            </div>
+        }
+    } @else {
+        <div>No Data</div>
+    }
+</div>

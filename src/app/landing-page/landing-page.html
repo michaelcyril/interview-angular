@@ -1,0 +1,20 @@
+<div class="layout">
+    <!-- HEADER -->
+    <div class="flex-btn">
+        <div class="flex-gap">
+            <div class="text-btn">Application</div>
+            <div class="text-btn" (click)="service.goTo('/platforms')">Jobs</div>
+            <div class="text-btn">Platforms</div>
+        </div>
+        <div class="flex-gap">
+            <div class="text-btn">User Profile</div>
+            <div class="text-btn">Change Profile</div>
+            <div class="text-btn">Logout</div>
+        </div>
+    </div>
+    <!-- List -->
+    <div style="width: 100%;">
+        <router-outlet></router-outlet>
+    </div>
+
+</div>

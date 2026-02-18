@@ -1,0 +1,16 @@
+<div>
+    <div class="flex-gap">
+        <div class="text-btn" (click)="service.goBack()">Go Back</div>
+        <p>User Profile</p>
+    </div>
+    <hr>
+    <p>Email : {{ service.getUserProfile()?.email }}</p>
+    <p>Phone Number : {{ service.getUserProfile()?.phone }}</p>
+    <p>Profile Type : {{ service.getUserProfile()?.profile_type }}</p>
+    <p>Enter First Name</p>
+    <input type="text" [(ngModel)]="first_name">
+    <p>Enter Last Name</p>
+    <input type="text" [(ngModel)]="last_name">
+    <br>
+    <button (click)="action()">Update Profile</button>
+</div>

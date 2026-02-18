@@ -1,0 +1,11 @@
+<div>
+    <p>Login Page</p>
+    <hr>
+    <p>Enter User Name</p>
+    <input type="text" [(ngModel)]="username">
+    <p>Enter Password</p>
+    <input type="text" [(ngModel)]="password">
+    <br>
+    <button (click)="action()">Login</button>
+    <p class="text-btn" (click)="service.goTo('/register')">Register Here</p>
+</div>
