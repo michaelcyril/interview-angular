@@ -2,14 +2,13 @@
     <!-- HEADER -->
     <div class="flex-btn">
         <div class="flex-gap">
-            <div class="text-btn">Application</div>
-            <div class="text-btn" (click)="service.goTo('/platforms')">Jobs</div>
-            <div class="text-btn">Platforms</div>
+            <a class="text-btn" routerLink="applications" routerLinkActive="active" >Application</a>
+            <a class="text-btn" routerLink="platforms" routerLinkActive="active">Platforms</a>
         </div>
         <div class="flex-gap">
-            <div class="text-btn">User Profile</div>
-            <div class="text-btn">Change Profile</div>
-            <div class="text-btn">Logout</div>
+            <a class="text-btn" routerLink="/userProfile">User Profile</a>
+            <a class="text-btn" routerLink="/changePassword">Change Password</a>
+            <div class="text-btn" (click)="service.logout()">Logout</div>
         </div>
     </div>
     <!-- List -->

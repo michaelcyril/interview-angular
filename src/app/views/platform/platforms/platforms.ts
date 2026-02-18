@@ -11,7 +11,7 @@ import { GeneralService } from '../../../general.service';
 export class Platforms implements OnInit {
     dataList: any[] = [];
 
-    constructor(public service: GeneralService, ) {}
+    constructor(public service: GeneralService) {}
 
     ngOnInit() {
         this.getData();
@@ -33,6 +33,6 @@ export class Platforms implements OnInit {
 
     updateData(value: any) {
         this.service.setPatchedData(value);
-        this.service.goTo('/addEditApplication');
+        this.service.goTo('/home/addEditPlatform');
     }
 }

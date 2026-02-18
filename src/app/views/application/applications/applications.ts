@@ -32,6 +32,6 @@ export class Applications implements OnInit {
 
     updateData(value: any) {
         this.service.setPatchedData(value);
-        this.service.goTo('/addEditApplication');
+        this.service.goTo('/home/addEditApplication');
     }
 }

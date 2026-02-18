@@ -12,10 +12,20 @@ import { AddEditPlatform } from './views/platform/add-edit-platform/add-edit-pla
 export const routes: Routes = [
     {
         path: '',
+        pathMatch: 'full',
+        redirectTo: 'home',
+    },
+    {
+        path: 'home',
         component: LandingPage,
         children: [
             {
                 path: '',
+                pathMatch: 'full',
+                redirectTo: 'applications',
+            },
+            {
+                path: 'applications',
                 component: Applications
             },
             {

@@ -1,12 +1,15 @@
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
 })
 export class GeneralService {
 
-    constructor(private router: Router) {}
+    constructor(private router: Router, private location: Location, private http: HttpClient) {}
 
     // USER
     getUserProfile() {
@@ -40,7 +43,7 @@ export class GeneralService {
     }
 
     goBack() {
-        history.back();
+        this.location.back();
     }
 
     // PATCHED DATA
@@ -58,15 +61,13 @@ export class GeneralService {
 
     // REQUEST
     async requestOperation(path: string, data: any) {
-        const res = await fetch(`http://127.0.0.1:8000/${path}`, {
-            method: 'POST',
-            body: JSON.stringify(data),
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${localStorage.getItem('token') ?? ''}`
-            }
+        const headers = new HttpHeaders({
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${localStorage.getItem('token') ?? ''}`
         });
-        const result = await res.json();
+        const result: any = await firstValueFrom(
+            this.http.post(`http://127.0.0.1:8000/${path}`, data, { headers })
+        );
         if (result.message === 'Authentication Required.') {
             this.logout();
         }
